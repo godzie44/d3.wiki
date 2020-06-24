@@ -38,7 +38,7 @@ userRepository, _ := d3orm.MakeRepository(&user{})
 query := userRepository.MakeQuery().AndWhere("id = ?", 1)
 existingUser, _ := userRepository.FindOne(ctx, query)
 ```
-5. Update existing entity. Create new entity after.
+5. Update entity. Create new entity after.
 ```go
 existingUser.name = "new name"
 
