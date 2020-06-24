@@ -24,19 +24,30 @@ type user struct {
 ```
 2. Create db connection, orm instance, register entities.
 ```go
-pgConn, _ := pgx.Connect(context.Background(), os.Getenv("DB"))
+pgConn, err := pgx.Connect(context.Background(), os.Getenv("DB"))
+if err != nil {
+    log.Fatal(err)
+}
 d3orm := orm.NewOrm(d3pgx.NewPgxDriver(pgConn))
-_ = d3orm.Register(&user{})
+if err = d3orm.Register(&user{}); err != nil {
+    log.Fatal(err)
+}
 ```
 3. Create session and repository.
 ```go
 ctx := d3orm.CtxWithSession(context.Background())
-userRepository, _ := d3orm.MakeRepository(&user{})
+userRepository, err := d3orm.MakeRepository(&user{})
+if err != nil {
+    log.Fatal(err)
+}
 ```
 4. Find existing user by id.
 ```go
 query := userRepository.MakeQuery().AndWhere("id = ?", 1)
-existingUser, _ := userRepository.FindOne(ctx, query)
+existingUser, err := userRepository.FindOne(ctx, query)
+if err != nil {
+    log.Fatal(err)
+}
 ```
 5. Update entity. Create new entity after.
 ```go
@@ -47,5 +58,7 @@ userRepository.Persists(ctx, newUser)
 ```
 6. Flush all changes to database.
 ```go
-orm.Session(ctx).Flush()
+if err = orm.Session(ctx).Flush(); err != nil {
+    log.Fatal(err)
+}
 ```
