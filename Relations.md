@@ -1,0 +1,95 @@
+Relations between entities are similar to those in regular GO code
+Structures use references to other structures or collections of structures.
+In GO code for single relation you use *someStruct and []*someStruct if 
+struct has many related structures. In d3 entities you must use some not default containers,
+*Cell instead of pointer to struct and *Collection instead of slice of pointers.
+The reason of this explain in "Eager and lazy relations".
+Currently, d3 has three relation type. 
+- one-to-one - use this relation if field may contain only one related entity.
+- one-to-many - use this relation if field may contain many related entities, and this related entities belongs to only this entity.
+- many-to-many - use this relation if field may contain many related entities, but main entity not owner for related entities (other worlds related entities can be related not only this entity but and another)
+
+### Relation mapping
+
+##### One-to-one mapping 
+
+```go
+import (
+    "database/sql"
+    "github.com/godzie44/d3/orm/entity"
+)
+
+//d3:entity
+//d3_table:user
+type User struct {
+    ID      sql.NullInt32 `d3:"pk:auto"`
+    Profile *entity.Cell  `d3:"one_to_one:<target_entity:mypkg/Profile,join_on:profile_id,delete:cascade>,type:lazy"`
+}
+
+//d3:entity
+//d3_table:profile
+type Profile struct {
+    ID           int32        `d3:"pk:auto"`
+    Description  string
+}
+```
+
+In this example user entity has one profile entity. For create one-to-one relation: 
+- use one_to_one tag with parameters:
+    - target_entity - required, full path to target entity.
+    - join_on - required, column name in an owner entity table for linking to related entity pk. 
+    - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting.
+- select relation type by setting tag "type". Can be lazy (by default) or eager.
+ 
+##### One to many mapping
+
+```go
+import (
+    "database/sql"
+    "github.com/godzie44/d3/orm/entity"
+)
+
+//d3:entity
+//d3_table:profile
+type Profile struct {
+    ID      int32        `d3:"pk:auto"`
+    Photos  *entity.Collection `d3:"one_to_many:<target_entity:mypkg/Photo,join_on:profile_id,delete:nullable>,type:eager"`
+}
+
+//d3:entity
+//d3_table:photo
+type Photo struct {
+    ID   sql.NullInt32 `d3:"pk:auto"`
+    link string
+}
+```
+
+In this example profile entity has many photos entity. For create one-to-many relation: 
+- use one_to_many tag with parameters:
+    - target_entity - required, full path to target entity.
+    - join_on - required, column name in related entity table for linking to owner entity pk. 
+    - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting or use
+    "delete:cascade" for set join_on field to null.
+- select relation type by setting tag "type". Can be lazy (by default) or eager.
+
+##### Many to many mapping
+
+```go
+import (
+    "database/sql"
+    "github.com/godzie44/d3/orm/entity"
+)
+
+//d3:entity
+//d3_table:profile
+type Book struct {
+    ID       int32        `d3:"pk:auto"`
+    Authors  *entity.Collection `d3:"many_to_many:<target_entity:mypkg/Author,join_on:book_id,reference_on:author_id,join_table:book_author_p>,type:lazy"`
+}
+
+//d3:entity
+//d3_table:photo
+type Author struct {
+    ID   sql.NullInt32 `d3:"pk:auto"`
+}
+```
