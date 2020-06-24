@@ -26,7 +26,7 @@ import	"github.com/gofrs/uuid"
 //d3:entity
 //d3_table:user
 type User struct {
-	id             sql.NullInt32 `d3:"pk:auto"`
+    id             sql.NullInt32 `d3:"pk:auto"`
     name           string             
     lastSeenAt     time.Time
     isAdmin        bool
@@ -36,7 +36,7 @@ type Email string
 
 //d3:entity
 type User2 struct {
-	id      uuid.UUID `d3:"pk:manual"`
+    id      uuid.UUID `d3:"pk:manual"`
     email   Email             
 }
 ```
