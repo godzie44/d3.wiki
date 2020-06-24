@@ -9,9 +9,13 @@ Currently, d3 has three relation type.
 - one-to-many - use this relation if field may contain many related entities, and this related entities belongs to only this entity.
 - many-to-many - use this relation if field may contain many related entities, but main entity not owner for related entities (other worlds related entities can be related not only this entity but and another)
 
-### Relation mapping
+#### Eager and lazy relations
 
-##### One-to-one mapping 
+#### Fetch API
+
+#### Relation mapping
+
+##### One-to-one 
 
 ```go
 import (
@@ -41,7 +45,7 @@ In this example user entity has one profile entity. For create one-to-one relati
     - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
  
-##### One to many mapping
+##### One to many
 
 ```go
 import (
@@ -72,7 +76,7 @@ In this example profile entity has many photos entity. For create one-to-many re
     "delete:cascade" for set join_on field to null.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
 
-##### Many to many mapping
+##### Many to many
 
 ```go
 import (
