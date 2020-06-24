@@ -11,6 +11,7 @@ Table of contents:
     3. [entities](https://github.com/godzie44/d3/wiki/Entities)
     4. [relations](https://github.com/godzie44/d3/wiki/Relations)
     5. [repositories]()
+    6. [create, update, delete entities]()
     6. [queries]()
     7. [transactions]()
     8. [cache]()
