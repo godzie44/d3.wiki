@@ -18,3 +18,12 @@ For extract session from context use orm.Context function.
 ```go
     session := orm.Session(ctx)
 ```
+
+##### Flushing changes
+
+After you complete with logical transaction, you may want to commit all changes to database, 
+for do this use Flush method on session.
+
+```go
+    orm.Session(ctx).Flush()
+```  
