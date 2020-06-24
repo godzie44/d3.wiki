@@ -7,4 +7,4 @@ Table of contents:
     4. [select database driver](https://github.com/godzie44/d3/wiki/Connect-to-database)
 2. Basics
     1. ORM and entity registration
-    2. [https://github.com/godzie44/d3/wiki/Session](session)
+    2. [session](https://github.com/godzie44/d3/wiki/Session)
