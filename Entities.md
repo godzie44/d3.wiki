@@ -1,0 +1,42 @@
+
+D3 ORM it's all about entities. In Golang context - entity is a structure with an identifier. 
+All entities have fields and methods, in other words, has state and behavior.
+You may create any methods you want. Supported field types:
+- bool, sql.NullBool
+- int, int32, int64, sql.NullInt32, sql.NullInt64
+- float32, float64, sql.NullFloat64
+- string, sql.NullString
+- time.Time, sql.NullTime
+- any type defined from above
+- github.com/gofrs/uuid.UUID
+- *Collection and *Cell (explained below in Relations section)
+
+##### Primary keys
+
+As said above all entities must have identifier. In d3 identifier named primary key.
+For mark struct field as primary key use `d3:"pk:< type >"` tag. Available pk types:
+- auto - auto generated value. Key field type must be one of sql.NullInt32 or sql.NullInt64.
+- manual - key will be set manually, by a developer.
+
+##### Example
+
+```go
+import	"github.com/gofrs/uuid"
+
+//d3:entity
+//d3_table:user
+type User struct {
+	id             sql.NullInt32 `d3:"pk:auto"`
+    name           string             
+    lastSeenAt     time.Time
+    isAdmin        bool
+}
+
+type Email string
+
+//d3:entity
+type User2 struct {
+	id      uuid.UUID `d3:"pk:manual"`
+    email   Email             
+}
+```
