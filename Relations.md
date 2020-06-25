@@ -11,7 +11,21 @@ Currently, d3 has three relation type.
 
 #### Eager and lazy relations
 
+All relations can be two types:
+- eager - means that d3 fetch related entities with owner entity.
+- lazy - means that d3 fetch related entities when one of collection methods will called.
+
 #### Fetch API
+
+Eager relation has one problem - query for fetching related entities not part of main query (it is separate select). If you want fetch
+related entities with main entity in one query (using select) use With method of query builder. Example of usage:
+```go
+query := profileRepository.MakeQuery()
+if err := q.AndWhere("profile.id = ?", 1).With("myPkg/Photo"); err != nil {
+    log.Fatal(err)
+}
+profileWithPhotos, err := profileRepository.FindOne(ctx, query)
+```
 
 #### Relation mapping
 
