@@ -75,6 +75,6 @@ user2 := &User{age: 28}
 userRepository.Persists(ctx, user2)
 userRepository.Delete(ctx, user2)
 
-// no query generated
+// no new query generated
 orm.Session(ctx).Flush()
 ```
