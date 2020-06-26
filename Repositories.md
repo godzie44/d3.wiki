@@ -28,3 +28,7 @@ user.age = 28
 // and finnally: synchronize changes with database
 orm.Session(ctx).Flush()
 ```
+
+#### Creating repository
+#### Fetching entities
+#### Saving new entities
