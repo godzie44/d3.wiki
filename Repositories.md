@@ -30,5 +30,51 @@ orm.Session(ctx).Flush()
 ```
 
 #### Creating repository
+
+For create repository for entity type use Orm.MakeRepository method:
+
+```go
+userRepository, err := d3orm.MakeRepository((*User)(nil))
+if err != nil {
+   return err
+}
+```
+
 #### Fetching entities
-#### Saving new entities
+
+For fetch entities from database use repository.FindOne or FindAll methods. FindOne return first entity from result, FindAll return *Collection of entities. For define selection use instance of query.Query, you can create it by repository.MakeQuery method.
+
+```go
+query := userRepository.MakeQuery().AndWhere("age > ?", 18)
+
+adultUser, err := userRepository.FindOne(ctx, query)
+if err.Is(orm.ErrEntityNotFound) {
+    fmt.Println("adult user not found")
+}
+
+adultUsers, err = userRepository.FindAll(ctx, query)
+fmt.Printf("found %d users", adultUsers.Count())
+```
+
+#### Saving new entities and deleting
+If you create new entity and whant save it the database use repository.Persists method. For delete existing entity - use repository.Delete method. Note that all changes will aply after session.Flush is calling.
+
+```go
+user := &User{age: 27}
+userRepository.Persists(ctx, user)
+
+// flush generate insert query
+orm.Session(ctx).Flush()
+
+userRepository.Delete(ctx, user)
+
+// flush generate delete query
+orm.Session(ctx).Flush()
+
+user2 := &User{age: 28}
+userRepository.Persists(ctx, user2)
+userRepository.Delete(ctx, user2)
+
+// no query generated
+orm.Session(ctx).Flush()
+```
