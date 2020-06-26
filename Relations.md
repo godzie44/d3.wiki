@@ -16,7 +16,7 @@ All relations can be two types:
 - lazy - means that d3 fetch related entities when call one of container (Cell or Collection) methods. In other words, the fetch will be made "in place".
 To select a type, use the "type" setting in the mapping tag. Example 
 ```go
-    Profile *entity.Cell  `d3:"one_to_one:<target_entity:mypkg/Profile,join_on:profile_id,delete:cascade>,type:lazy"`
+    Profile *entity.Cell  `d3:"one_to_one:<target_entity:mypkg/Profile,join_on:profile_id>,type:lazy"`
 ```
 
 #### Fetch API
