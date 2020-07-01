@@ -1,0 +1,72 @@
+For select data from storage d3 provides Query structure.
+
+### Create querying for entities.
+
+For extract some type of entities from storage you can use special query for this entity. For create this query use repository.Select() method:
+
+```go
+// create query for users
+adultQuery := userRepository.Select().Where("age", ">", 18)
+// extract adult users
+adultUsers, err := userRepository.FindAll(userQuery)
+```
+
+### Where clause
+For use WHERE clause use methods query.Where, query.AndWhere, query.OrWhere, query.AndNestedWhere and query.OrNestedWhere. AndWhere / OrWhere adds conditions with OR or AND operators. AndNestedWhere / OrNestedWhere add nested conditions (surrounded by brackets) to WHERE clause with OR or AND operator.
+
+Example:
+```go
+userRepository.Select().Where("age", ">", 18).OrWhere("name", "=", "Sam").AndNestedWhere(func(q *query.Query) {
+		q.Where("id", "=", 1).OrWhere("id", "=", 2)
+	})
+```
+Generate:
+```sql
+SELECT ... FROM users WHERE ((age > $1 OR name = $2) AND (id = $3 OR id = $4))
+```
+
+### Fetch related entities
+Using query.With method you can tell d3 orm to fetch related entities in one query with main entity. D3 will use left join to fetch related data. This can be useful, if you do not want containers to generate additional queries (as example: when calling Get on lazy relation).
+
+Example:
+```go
+query := userRepository.Select().With("myModule/myPkg/Profile")
+usersWithProfile, err := userRepository.FindAll(query)
+```
+Generate:
+```sql
+SELECT user.id as "user.id", ..., profile.id as "profile.id", ... FROM user LEFT JOIN profile ON profile.user_id = user.id
+```
+
+### Union clause
+Use query.Union method if you want to join several sets of entities in one query.
+Example:
+```go
+userRepository.Select().Where("age", "=", 10).Union(userRepository.Select().Where("age", "=", 15))
+```
+Generate:
+```sql
+SELECT ... FROM user WHERE age=$1 UNION SELECT ... FROM user WHERE age=$2
+```
+
+### Offset and limit
+Use query.Offset and query.Limit methods for limit entities in sample and offset.
+Example:
+```go
+userRepository.Select().Offset(5).Limit(5)
+```
+Generate:
+```sql
+SELECT ... FROM user OFFSET 5 LIMIT 5
+```
+
+### Order by clause
+For order entities in sample use query.OrderBy method.
+Example:
+```go
+userRepository.Select().OrderBy("age DESC", "name ASC")
+```
+Generate:
+```sql
+SELECT ... FROM user ORDER BY age DESC, name ASC
+```
