@@ -1,6 +1,6 @@
 For select data from storage d3 provides Query structure.
 
-### Create querying for entities.
+## Create querying for entities.
 
 For extract some type of entities from storage you can use special query for this entity. For create this query use repository.Select() method:
 
@@ -16,9 +16,10 @@ For use WHERE clause use methods query.Where, query.AndWhere, query.OrWhere, que
 
 Example:
 ```go
-userRepository.Select().Where("age", ">", 18).OrWhere("name", "=", "Sam").AndNestedWhere(func(q *query.Query) {
-		q.Where("id", "=", 1).OrWhere("id", "=", 2)
-	})
+userRepository.Select().Where("age", ">", 18).OrWhere("name", "=", "Sam")
+    .AndNestedWhere(func(q *query.Query) {
+        q.Where("id", "=", 1).OrWhere("id", "=", 2)
+    })
 ```
 Generate:
 ```sql
@@ -46,7 +47,7 @@ userRepository.Select().Where("age", "=", 10).Union(userRepository.Select().Wher
 ```
 Generate:
 ```sql
-SELECT ... FROM user WHERE age=$1 UNION SELECT ... FROM user WHERE age=$2
+SELECT ... FROM user WHERE age = $1 UNION SELECT ... FROM user WHERE age = $2
 ```
 
 ### Offset and limit
