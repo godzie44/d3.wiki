@@ -12,6 +12,6 @@ Table of contents:
     4. [relations](https://github.com/godzie44/d3/wiki/Relations)
     5. [repositories](https://github.com/godzie44/d3/wiki/Repositories)
     6. [containers]()
-    6. [queries]()
+    6. [queries](https://github.com/godzie44/d3/wiki/Queries)
     7. [transactions]()
     8. [cache]()
