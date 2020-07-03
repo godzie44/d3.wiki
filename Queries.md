@@ -80,5 +80,29 @@ result, err := orm.Session(ctx).Execute(adultQuery)
 Besides that you can use more clauses:
 
 #### Join
+```go
+q := query.New().Select("*").From("users").Join(query.JoinInner, "profile", "users.id=profile.user_id")
+result, err := orm.Session(ctx).Execute(q)
+```
+Generate:
+```sql
+SELECT * FROM users INNER JOIN profile ON users.id=profile.user_id
+```
 #### Group By
+```go
+q := query.New().Select("age", "count(*)").From("users").GroupBy("age")
+result, err := orm.Session(ctx).Execute(q)
+```
+Generate:
+```sql
+SELECT age, count(*) FROM users GROUP BY age
+```
 #### Having
+```go
+q := query.New().Select("age").From("q_user").GroupBy("age").Having("count(*)", ">", 1)
+result, err := orm.Session(ctx).Execute(q)
+```
+Generate:
+```sql
+SELECT age FROM users GROUP BY age HAVING count(*) > 1
+```
