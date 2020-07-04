@@ -42,10 +42,10 @@ type User2 struct {
 ```
 
 ##### Mapping
-Here table of entity tags and comments provided by d3
+Here table of entity tags and comments provided by D3
 
 | Tag | Required | Values | Explanation | Example |
 |:---:|------|----------|-------------|---------|
-|pk|  | yes  |   auto/mannual      ||
+|pk|  | yes  |   auto/manual      | Mark field use D3 as entity identificator |`d3:"pk:auto"`|
 |     |      |          |             |         |
 |     |      |          |             |         |
