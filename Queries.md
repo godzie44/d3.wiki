@@ -33,7 +33,7 @@ usersWithProfile, err := userRepository.FindAll(query)
 ```
 Generate:
 ```sql
-SELECT user.id as "user.id", ..., profile.id as "profile.id", ... FROM user LEFT JOIN profile ON profile.user_id = user.id
+SELECT users .id as "users .id", ..., profile.id as "profile.id", ... FROM users LEFT JOIN profile ON profile.user_id = user.id
 ```
 #### Union clause
 Use query.Union method if you want to join several sets of entities in one query.
@@ -43,7 +43,7 @@ userRepository.Select().Where("age", "=", 10).Union(userRepository.Select().Wher
 ```
 Generate:
 ```sql
-SELECT ... FROM user WHERE age = $1 UNION SELECT ... FROM user WHERE age = $2
+SELECT ... FROM users WHERE age = $1 UNION SELECT ... FROM user WHERE age = $2
 ```
 
 #### Offset and limit
@@ -54,7 +54,7 @@ userRepository.Select().Offset(5).Limit(5)
 ```
 Generate:
 ```sql
-SELECT ... FROM user OFFSET 5 LIMIT 5
+SELECT ... FROM users OFFSET 5 LIMIT 5
 ```
 
 #### Order by clause
@@ -65,7 +65,7 @@ userRepository.Select().OrderBy("age DESC", "name ASC")
 ```
 Generate:
 ```sql
-SELECT ... FROM user ORDER BY age DESC, name ASC
+SELECT ... FROM users ORDER BY age DESC, name ASC
 ```
 
 ### RAW Queries
