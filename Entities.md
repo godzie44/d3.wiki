@@ -46,6 +46,6 @@ Here table of entity tags and comments provided by D3
 
 | Tag | Required | Values | Explanation | Example |
 |:---:|------|----------|-------------|---------|
-|pk|  | yes  |   auto/manual      | Mark field use D3 as entity identificator |`d3:"pk:auto"`|
+|pk | yes  |   auto/manual      | Mark field use D3 as entity identificator |`d3:"pk:auto"`|
 |     |      |          |             |         |
 |     |      |          |             |         |
