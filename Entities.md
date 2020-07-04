@@ -47,5 +47,5 @@ Here table of entity tags and comments provided by D3
 | Tag | Required | Values | Explanation | Example |
 |:---:|------|----------|-------------|---------|
 |pk | yes  |   auto/manual      | marks field used by D3 as entity identify |`d3:"pk:auto"`|
-|     |      |          |             |         |
+| column|no|db column name|map scalar structure field to database column, by default D3 map structure field to column with same name as field in snake_case |`d3:"column:name"`    |
 |     |      |          |             |         |
