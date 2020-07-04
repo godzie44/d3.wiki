@@ -44,8 +44,8 @@ type User2 struct {
 ##### Mapping
 Here table of entity tags and comments provided by d3
 
-| Tag | Name | Required | Explanation | Example |
+| Tag | Required | Values | Explanation | Example |
 |:---:|------|----------|-------------|---------|
-|     |      |          |             |         |
+|pk|  | yes  |   auto/mannual      ||
 |     |      |          |             |         |
 |     |      |          |             |         |
