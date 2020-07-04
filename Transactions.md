@@ -1,4 +1,4 @@
-By default when calling session.Flush() all generated insert, delete and update queries will run in one transaction per Flush, and by default, commit call it after Flush() end without error. But, you can manipulate transactions manually. D3 provide transaction API for do this.
+By default when calling session.Flush() all generated insert, delete and update queries will run in one transaction per Flush, and by default, commit will be called it after session.Flush() end without error. But, you can manipulate transactions manually. D3 provide transaction API for do this.
 
 ##### Begin new transaction 
 ```go
