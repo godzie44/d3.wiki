@@ -8,7 +8,7 @@ Table of contents:
 2. Basics
     1. [ORM and entity registration](https://github.com/godzie44/d3/wiki/ORM-and-entity-registration)
     2. [session](https://github.com/godzie44/d3/wiki/Session)
-    3. [entities](https://github.com/godzie44/d3/wiki/Entities)
+    3. [entities and field mapping](https://github.com/godzie44/d3/wiki/Entities)
     4. [relations](https://github.com/godzie44/d3/wiki/Relations)
     5. [repositories](https://github.com/godzie44/d3/wiki/Repositories)
     6. [containers](https://github.com/godzie44/d3/wiki/Containers)
