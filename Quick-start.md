@@ -43,7 +43,7 @@ if err != nil {
 ```
 4. Find existing user by id.
 ```go
-query := userRepository.MakeQuery().AndWhere("id = ?", 1)
+query := userRepository.Select().AndWhere("id = ?", 1)
 existingUser, err := userRepository.FindOne(ctx, query)
 if err != nil {
     log.Fatal(err)
