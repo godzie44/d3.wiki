@@ -1,5 +1,5 @@
 Session is abstraction over logical transaction. Logical transaction incapsulate all changes that occurred in the domain area under one use case. 
-For example, in rest api, http endpoint provide acess to use case. So wee need create a session on every http request.
+For example, in rest api, http endpoint provide acess to use case. So we need create a session on every http request.
 All interaction with storage occurs through the session.
 The lifecycle of a session is bounded by the beginning and end of a logical transaction
 The main function of the session is to offer create, read and delete operations for instances of mapped entities.
@@ -8,12 +8,10 @@ For create session you can use Orm.MakeSession method.
 ```go
     session := orm.MakeSession()
 ```
-
-As you can see in examples, most d3 API's require not session, but context with the session inside. For add session to context use Orm.CtxWithSession method.
+As you can see in examples, most D3 API's require not session, but context with the session inside. For put session into context use Orm.CtxWithSession method.
 ```go
     ctx := d3orm.CtxWithSession(context.Background())
 ```
-
 For extract session from context use orm.Context function.
 ```go
     session := orm.Session(ctx)
