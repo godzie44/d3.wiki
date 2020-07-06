@@ -8,7 +8,7 @@ For create session you can use Orm.MakeSession method.
 ```go
     session := orm.MakeSession()
 ```
-As you can see in examples, most D3 API's require not session, but context with the session inside. For put session into context use Orm.CtxWithSession method.
+As you can see in examples, most D3 API's require not session, but context with the session inside. For create session and put it into context use Orm.CtxWithSession method.
 ```go
     ctx := d3orm.CtxWithSession(context.Background())
 ```
