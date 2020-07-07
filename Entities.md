@@ -44,8 +44,8 @@ type User2 struct {
 ##### Mapping
 Here table of entity tags and comments provided by D3
 
-| Tag | Required | Values | Explanation | Example |
+| Tag | Required | Value | Explanation | Example |
 |:---:|------|----------|-------------|---------|
 |pk | yes  |   auto/manual      | marks field used by D3 as entity identify |`d3:"pk:auto"`|
 | column|no|db column name|map structure scalar field to database column, by default D3 map structure field to column with same name as field in snake_case |`d3:"column:name"`    |
-|   |      |          |             |         |
+|one_to_one|no|D3 configuration structure|configuration for one to one relation, look more at realtion page|`d3:"one_to_one:<target_entity:github.com/godzie44/d3/tests/integration/relation/ProfileLL,join_on:t2_id>"|
