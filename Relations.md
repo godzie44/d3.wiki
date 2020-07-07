@@ -1,4 +1,4 @@
-Relations between entities are similar to those in regular GO code
+Relations between entities are similar to those in regular GO code.
 Structures use references to other structures or collections of structures.
 In GO code for single relation you use *someStruct and []*someStruct if 
 struct has many related structures. In d3 entities you must use some not default containers,
