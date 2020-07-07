@@ -1,6 +1,5 @@
 
-D3 ORM it's all about entities. In Golang context - entity is a structure with an identifier. 
-All entities have fields and methods, in other words, has state and behavior.
+D3 ORM it's all about entities. In D3 - entity is a structure with an identifier. All entities have fields and methods, in other words, has state and behavior. 
 You may create any methods you want. Supported field types:
 - bool, sql.NullBool
 - int, int32, int64, sql.NullInt32, sql.NullInt64
