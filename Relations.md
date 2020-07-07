@@ -7,7 +7,7 @@ The reason of this explain in "Eager and lazy relations".
 Currently, d3 has three relation type. 
 - one-to-one - use this relation if field may contain only one related entity.
 - one-to-many - use this relation if field may contain many related entities, and this related entities belongs to only this entity.
-- many-to-many - use this relation if field may contain many related entities, but main entity not owner for related entities (other worlds related entities can be related not only this entity but and another)
+- many-to-many - use this relation if field may contain many related entities, but main entity not owner for related entities (other words related entities can be related not only this entity but and another)
 
 #### Eager and lazy relations
 
