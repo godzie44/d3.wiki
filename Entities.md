@@ -44,6 +44,11 @@ type User2 struct {
 ##### Mapping
 Tags and comments provided by D3:
 
+| Comment | Required | Value | Explanation | Example |
+|:---:|------|----------|-------------|---------|
+|d3 | yes  |   entity      | mark structure as D3 entity | //d3:entity |
+| d3_table:user|no| table name |set table name for entity | //d3_table:user    |
+
 | Tag | Required | Value | Explanation | Example |
 |:---:|------|----------|-------------|---------|
 |pk | yes  |   auto/manual      | marks field used by D3 as entity identify | d3:"pk:auto" |
@@ -52,8 +57,3 @@ Tags and comments provided by D3:
 |one_to_many|no|D3 configuration structure|configuration for one to many relation, look more at realtion page| d3:"one_to_many: <target_entity:github.com/godzie44/d3/Book, join_on:t1_id>" |
 |many_to_many|no|D3 configuration structure|configuration for many to many relation, look more at realtion page| d3:"many_to_many: <target_entity:github.com/godzie44/d3/Author, join_on:book_id, reference_on:author_id,join_table:book_author>" |
 |type|no| lazy/eager|type of relation, lazy by default| d3:"type:eager" |
-
-| Comment | Required | Value | Explanation | Example |
-|:---:|------|----------|-------------|---------|
-|d3 | yes  |   entity      | mark structure as D3 entity | //d3:entity |
-| d3_table:user|no| table name |set table name for entity | //d3_table:user    |
