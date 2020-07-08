@@ -5,15 +5,15 @@ struct has many related structures. In d3 entities you must use some not default
 *Cell instead of pointer to struct and *Collection instead of slice of pointers.
 The reason of this explain in "Eager and lazy relations".
 Currently, d3 has three relation type. 
-- one-to-one - use this relation if field may contain only one related entity.
-- one-to-many - use this relation if field may contain many related entities, and this related entities belongs to only this entity.
-- many-to-many - use this relation if field may contain many related entities, but main entity not owner for related entities (other words related entities can be related not only this entity but and another)
+- one-to-one - use this relation if field may contain only one dependent entity.
+- one-to-many - use this relation if field may contain many dependent entities, and this dependent entities belongs to only this entity.
+- many-to-many - use this relation if field may contain many dependent entities, and dependent entities can be control not only one owner entity
 
 #### Eager and lazy relations
 
 All relations can be two types:
-- eager - means that d3 fetch related entities together with owner entity. 
-- lazy - means that d3 fetch related entities when call one of container (Cell or Collection) methods. In other words, the fetch will be made "in place".
+- eager - means that d3 fetch dependent entities together with owner entity. 
+- lazy - means that d3 fetch dependent entities when call one of container (Cell or Collection) methods. In other words, the fetch will be made "in place".
 To select a type, use the "type" setting in the mapping tag. Example 
 ```go
     Profile *entity.Cell  `d3:"one_to_one:<target_entity:mypkg/Profile,join_on:profile_id>,type:lazy"`
@@ -21,8 +21,8 @@ To select a type, use the "type" setting in the mapping tag. Example
 
 #### Fetch API
 
-Eager relation has one problem - query for fetching related entities is not part of main query (it is separate select). If you want fetch
-related entities together with main entity in one query (using Join) use With method of query builder. Example of usage:
+Eager relation has one problem - query for fetching dependent entities is not part of main query (it is separate select). If you want fetch
+dependent entities together with owner entity in one query (using Join) use With method of query builder. Example of usage:
 ```go
 query := profileRepository.MakeQuery()
 if err := q.AndWhere("profile.id = ?", 1).With("myPkg/Photo"); err != nil {
@@ -32,6 +32,9 @@ profileWithPhotos, err := profileRepository.FindOne(ctx, query)
 ```
 
 #### Relation mapping
+
+##### Owner and dependent side
+Before explaining specific relations, you need to introduce the concept of the owner and dependent sides. The owner side is the entity whose field is a container with dependent entities. And dependent entity - mean entity that join to owner entity by relation mapping.
 
 ##### One-to-one 
 
@@ -58,9 +61,9 @@ type Profile struct {
 
 In this example user entity has one profile entity. For create one-to-one relation: 
 - use one_to_one D3 configuration subtag with parameters:
-    - target_entity - required, full path to related entity.
-    - join_on - required, column name in an owner entity table for linking to related entity pk. 
-    - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting.
+    - target_entity - required, full path to dependent entity.
+    - join_on - required, column name in an owner entity table for linking to dependent entity pk. 
+    - delete - optional, use "delete:cascade" for delete dependent entity when owner entity is deleting.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
  
 ##### One to many
@@ -87,7 +90,7 @@ type Photo struct {
 ```
 In this example profile entity has many photo entities. In addition, each photo belongs to only one profile. For create one-to-many relation: 
 - use one_to_many D3 configuration subtag with parameters:
-    - target_entity - required, full path to related entity.
+    - target_entity - required, full path to dependent entity.
     - join_on - required, column name in related entity table for linking to owner entity pk. 
     - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting or use
     "delete:cascade" for set join_on field to null.
@@ -117,9 +120,9 @@ type Author struct {
 In this example book entity has many author entities. However, two different books can be written by the same author. For create many-to-many relation:
 
 - use many_to_many D3 configuration subtag with parameters:
-    - target_entity - required, full path to related entity.
-    - join_on - required, column name where main entity pk will be stored.
-    - reference_on - required, column name where related entity pk will be stored.
-    - join_table - required, name of table for persists related pk pairs.
-    - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting. By default deleted only record in join_table.
+    - target_entity - required, full path to dependent entity.
+    - join_on - required, column name where owner entity pk will be stored.
+    - reference_on - required, column name where dependent entity pk will be stored.
+    - join_table - required, name of table for persists relation between entities (pk pairs).
+    - delete - optional, use "delete:cascade" for delete dependent entity when owner entity is deleting. By default deleted only record in join_table.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
