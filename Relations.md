@@ -58,7 +58,7 @@ type Profile struct {
 
 In this example user entity has one profile entity. For create one-to-one relation: 
 - use one_to_one tag with parameters:
-    - target_entity - required, full path to target entity.
+    - target_entity - required, full path to related entity.
     - join_on - required, column name in an owner entity table for linking to related entity pk. 
     - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
@@ -85,10 +85,9 @@ type Photo struct {
     link string
 }
 ```
-
-In this example profile entity has many photos entity. For create one-to-many relation: 
+In this example profile entity has many photo entities. In addition, each photo belongs to only one profile. For create one-to-many relation: 
 - use one_to_many tag with parameters:
-    - target_entity - required, full path to target entity.
+    - target_entity - required, full path to related entity.
     - join_on - required, column name in related entity table for linking to owner entity pk. 
     - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting or use
     "delete:cascade" for set join_on field to null.
@@ -115,3 +114,12 @@ type Author struct {
     ID   sql.NullInt32 `d3:"pk:auto"`
 }
 ```
+In this example book entity has many author entities. However, two different books can be written by the same author. For create many-to-many relation:
+
+- use many_to_many tag with parameters:
+    - target_entity - required, full path to related entity.
+    - join_on - required, column name where main entity pk will be stored.
+    - reference_on - required, column name where related entity pk will be stored.
+    - join_table - required, name of table for persists related pk pairs.
+    - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting. By default deleted only record in join_table.
+- select relation type by setting tag "type". Can be lazy (by default) or eager.
