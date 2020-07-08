@@ -57,7 +57,7 @@ type Profile struct {
 ```
 
 In this example user entity has one profile entity. For create one-to-one relation: 
-- use one_to_one tag with parameters:
+- use one_to_one D3 configuration subtag with parameters:
     - target_entity - required, full path to related entity.
     - join_on - required, column name in an owner entity table for linking to related entity pk. 
     - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting.
@@ -86,7 +86,7 @@ type Photo struct {
 }
 ```
 In this example profile entity has many photo entities. In addition, each photo belongs to only one profile. For create one-to-many relation: 
-- use one_to_many tag with parameters:
+- use one_to_many D3 configuration subtag with parameters:
     - target_entity - required, full path to related entity.
     - join_on - required, column name in related entity table for linking to owner entity pk. 
     - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting or use
@@ -116,7 +116,7 @@ type Author struct {
 ```
 In this example book entity has many author entities. However, two different books can be written by the same author. For create many-to-many relation:
 
-- use many_to_many tag with parameters:
+- use many_to_many D3 configuration subtag with parameters:
     - target_entity - required, full path to related entity.
     - join_on - required, column name where main entity pk will be stored.
     - reference_on - required, column name where related entity pk will be stored.
