@@ -59,6 +59,7 @@ type Profile struct {
 ```
 
 In this example user entity has one profile entity. For create one-to-one relation: 
+- use [*entity.Cell](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use one_to_one D3 configuration subtag with parameters:
     - target_entity - required, full path to dependent entity.
     - join_on - required, column name in an owner entity table for linking to dependent entity pk. 
@@ -87,7 +88,8 @@ type Photo struct {
     link string
 }
 ```
-In this example profile entity has many photo entities. In addition, each photo belongs to only one profile. For create one-to-many relation: 
+In this example profile entity has many photo entities. In addition, each photo belongs to only one profile. For create one-to-many relation:
+- use [*entity.Collection](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use one_to_many D3 configuration subtag with parameters:
     - target_entity - required, full path to dependent entity.
     - join_on - required, column name in related entity table for linking to owner entity pk. 
@@ -117,7 +119,7 @@ type Author struct {
 }
 ```
 In this example book entity has many author entities. However, two different books can be written by the same author. For create many-to-many relation:
-
+- use [*entity.Collection](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use many_to_many D3 configuration subtag with parameters:
     - target_entity - required, full path to dependent entity.
     - join_on - required, column name where owner entity pk will be stored.
