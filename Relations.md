@@ -1,19 +1,18 @@
 Relations between entities are similar to those in regular GO code.
 Structures use references to other structures or collections of structures.
-In GO code for single relation you use *someStruct and []*someStruct if 
-struct has many related structures. In d3 entities you must use some not default containers,
+In GO code for single relation you use *someStruct or []*someStruct - if struct has many related structures. In d3 entities you must use some not default containers,
 *Cell instead of pointer to struct and *Collection instead of slice of pointers.
 The reason of this explain in "Eager and lazy relations".
 Currently, d3 has three relation type. 
 - one-to-one - use this relation if field may contain only one dependent entity.
-- one-to-many - use this relation if field may contain many dependent entities, and this dependent entities belongs to only this entity.
-- many-to-many - use this relation if field may contain many dependent entities, and dependent entities can be control not only one owner entity
+- one-to-many - use this relation if field may contain many dependent entities, and this entities belongs to only one owner.
+- many-to-many - use this relation if field may contain many dependent entities, and dependent entities can be control not only one owner.
 
 #### Eager and lazy relations
 
 All relations can be two types:
 - eager - means that d3 fetch dependent entities together with owner entity. 
-- lazy - means that d3 fetch dependent entities when call one of container (Cell or Collection) methods. In other words, the fetch will be made "in place".
+- lazy - means that d3 fetch dependent entities when call one of container (Cell or Collection) methods. In other words, the fetch will be made "upon request".
 To select a type, use the "type" setting in the mapping tag. Example 
 ```go
     Profile *entity.Cell  `d3:"one_to_one:<target_entity:mypkg/Profile,join_on:profile_id>,type:lazy"`
