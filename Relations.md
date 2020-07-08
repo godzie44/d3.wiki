@@ -2,7 +2,7 @@ Relations between entities are similar to those in regular GO code.
 Structures use references to other structures or collections of structures.
 In GO code for single relation you use *someStruct or []*someStruct - if struct has many related structures. In d3 entities you must use some not default containers,
 *Cell instead of pointer to struct and *Collection instead of slice of pointers.
-The reason of this explain in "Eager and lazy relations".
+The reason of this explain in [below](https://github.com/godzie44/d3/wiki/Relations#eager-and-lazy-relations).
 Currently, d3 has three relation type. 
 - one-to-one - use this relation if field may contain only one dependent entity.
 - one-to-many - use this relation if field may contain many dependent entities, and this entities belongs to only one owner.
