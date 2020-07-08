@@ -1,7 +1,7 @@
 D3 provides two of special containers - wrappers on single and multiple entity. They have similar interface as GO default container (like slice). D3 request this containers for implementing some features (like lazy/eager loading).
 Currently there 2 containers:
-- Collection - use it for store multiple entities, for example in many to many relation.
-- Cell - use it for store single entity, for example in one to one relation.
+- Collection - use it for store multiple entities, for example, in many_to_many relations.
+- Cell - use it for store single entity, for example, in one_to_one relations.
 
 For working with relation you must create containers, not slice (but you can use it as slice in future). For example create new user with photos and profile:
 ```go
@@ -34,4 +34,4 @@ repository.Persists(ctx, user)
 
 #### Working with containers
 
-Look at go.doc for view list of container methods.
+For more infromation about container methods look at [entity.Cell](https://pkg.go.dev/github.com/godzie44/d3/orm/entity?tab=doc#Cell) and [entity.Collection](https://pkg.go.dev/github.com/godzie44/d3/orm/entity?tab=doc#Collection) documentation.
