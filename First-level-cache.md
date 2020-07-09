@@ -13,7 +13,7 @@ if err != nil {
     log.Fatal(err)
 }
 
-// in this call no new db query will not be created
+// in this call no new db query will be created
 sameUser, err := userRepository.FindOne(ctx, userRepository.Select().Where("users.id", "=", 1))
 if err != nil {
     log.Fatal(err)
