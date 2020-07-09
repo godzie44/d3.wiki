@@ -1,8 +1,8 @@
-For select data from storage d3 provides Query structure.
+For select data from storage D3 provides Query structures.
 
 ### Querying entities
 
-For extract some type of entities from storage you can use special query for this entity. For create this query use repository.Select() method:
+For extract some type of entities from storage you need to use special query for this entity. For create such query use repository.Select method:
 ```go
 // create query for users
 adultQuery := userRepository.Select().Where("age", ">", 18)
@@ -10,7 +10,7 @@ adultQuery := userRepository.Select().Where("age", ">", 18)
 adultUsers, err := userRepository.FindAll(ctx, userQuery)
 ```
 #### Where clause
-For use WHERE clause use methods query.Where, query.AndWhere, query.OrWhere, query.AndNestedWhere and query.OrNestedWhere. AndWhere / OrWhere adds conditions with OR or AND operators. AndNestedWhere / OrNestedWhere add nested conditions (surrounded by brackets) to WHERE clause with OR or AND operator.
+For use WHERE clause use methods Query.Where, Query.AndWhere, Query.OrWhere, Query.AndNestedWhere and Query.OrNestedWhere. AndWhere / OrWhere adds conditions with OR or AND operators. AndNestedWhere / OrNestedWhere add nested conditions (surrounded by parentheses) to WHERE clause with OR or AND operator.
 
 Example:
 ```go
@@ -24,7 +24,7 @@ Generate:
 SELECT ... FROM users WHERE ((age > $1 OR name = $2) AND (id = $3 OR id = $4))
 ```
 #### Fetch related entities
-Using query.With method you can tell d3 orm to fetch related entities in one query with main entity. D3 will use left join to fetch related data. This can be useful, if you do not want containers to generate additional queries (as example: when calling Get on lazy relation).
+Using Query.With method you can tell D3 orm to fetch related entities in one query with main entity. D3 will use left join to fetch related data. This can be useful, if you do not want containers to generate additional queries (as example: when calling Get on lazy relation).
 
 Example:
 ```go
@@ -37,6 +37,7 @@ SELECT users .id as "users .id", ..., profile.id as "profile.id", ... FROM users
 ```
 #### Union clause
 Use query.Union method if you want to join several sets of entities in one query.
+
 Example:
 ```go
 userRepository.Select().Where("age", "=", 10).Union(userRepository.Select().Where("age", "=", 15))
