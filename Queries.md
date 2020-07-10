@@ -1,8 +1,8 @@
-For select data from storage D3 provides Query structures.
+For select data from storage, D3 provides Query structures.
 
 ### Querying entities
 
-For extract some type of entities from storage you need to use special query for this entity. For create such query use repository.Select method:
+To extract some type of entities from storage, you need to use a special query for this entity. To create such query use repository.Select method:
 ```go
 // create query for users
 adultQuery := userRepository.Select().Where("age", ">", 18)
@@ -24,7 +24,7 @@ Generate:
 SELECT ... FROM users WHERE ((age > $1 OR name = $2) AND (id = $3 OR id = $4))
 ```
 #### Fetch related entities
-Using Query.With method you can tell D3 orm to fetch related entities in one query with main entity. D3 will use left join to fetch related data. This can be useful, if you do not want containers to generate additional queries (as example: when calling Get on lazy relation).
+Using Query.With method you can tell D3 orm to fetch related entities in one query with the owner entity. D3 will use left join to fetch related data. This can be useful if you do not want containers to generate additional queries (as an example: when calling Get on lazy relation).
 
 Example:
 ```go
@@ -71,7 +71,7 @@ SELECT ... FROM users ORDER BY age DESC, name ASC
 
 ### RAW Queries
 
-For quering data as array of rows (where each row is map of field names and values) from database, D3 provides special API:
+For querying data as an array of rows (where each row is a map of field names and values) from a database, D3 provides special API:
 ```go
 // create query for scalar data
 adultQuery := query.New().Select("*").From("users").Where("age", ">", 18)
