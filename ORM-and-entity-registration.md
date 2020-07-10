@@ -1,4 +1,6 @@
-Top level object in d3 infrastructure is orm.Orm instance. Orm control lower level objects (like sessions or repositories). Before D3 will manage some type of entity, it require to register this type. Here is example of create Orm instance and register "User" entitiy:
+A top-level object in d3 infrastructure is orm.Orm instance. Orm controls lower-level objects (like sessions or repositories). Before D3 will manage some type of entity, it requires to register this type. 
+
+Here is an example of creating Orm instance and register "User" entity:
 ```go
 d3orm := orm.NewOrm(&someDriver)
 if err = d3orm.Register((*User)(nil)); err != nil {
