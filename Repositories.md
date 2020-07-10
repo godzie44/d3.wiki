@@ -1,4 +1,4 @@
-Repository provide abstraction on specific database. Besides that,  to provide persistance ignorance principle, this abstraction must be desinged like any other containers that using in programming languages. Let's look at example with standart GO container - slice:
+The repository provides an abstraction on a specific database. Besides that,  to provide a persistence ignorance principle, this abstraction must be designed like any other container that using in programming languages. Let's look at an example with standard GO container - slice:
 ```go
 // create user
 user := &User{age: 27}
@@ -30,7 +30,7 @@ orm.Session(ctx).Flush()
 
 #### Creating repository
 
-For create entity repository use Orm.MakeRepository method:
+For creating entity repository use Orm.MakeRepository method:
 ```go
 userRepository, err := d3orm.MakeRepository((*User)(nil))
 if err != nil {
@@ -40,7 +40,7 @@ if err != nil {
 
 #### Fetching entities
 
-For fetch entities from database use repository.FindOne or FindAll methods. FindOne return first entity from result, FindAll return *Collection of entities. For define selection use instance of query.Query, you can create it by repository.Select method.
+For fetch entities from database use repository.FindOne or FindAll methods. FindOne return first entity from the result, FindAll return *Collection of entities. For define selection use instance of query.Query, you can create it by repository.Select method.
 
 ```go
 query := userRepository.Select().AndWhere("age", ">", 18)
@@ -56,7 +56,7 @@ fmt.Printf("found %d users", adultUsers.Count())
 
 #### Saving new entities and deleting
 
-If you create new entity and whant save it the database use repository.Persists method. For delete existing entity - use repository.Delete method. Note that all changes will aply after session.Flush is calling.
+If you create a new entity and want to save it the database use repository.Persists method. For delete existing entity - use repository.Delete method. Note that all changes will apply after session.Flush is calling.
 
 ```go
 user := &User{age: 27}
