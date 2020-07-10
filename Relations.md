@@ -1,18 +1,13 @@
-Relations between entities are similar to those in regular GO code.
-Structures use references to other structures or collections of structures.
-In GO code for single relation you use *someStruct or []*someStruct - if struct has many related structures. In d3 entities you must use some not default containers,
-*Cell instead of pointer to struct and *Collection instead of slice of pointers.
-The reason of this explain in [below](https://github.com/godzie44/d3/wiki/Relations#eager-and-lazy-relations).
-Currently, d3 has three relation type. 
-- one-to-one - use this relation if field may contain only one dependent entity.
-- one-to-many - use this relation if field may contain many dependent entities, and this entities belongs to only one owner.
-- many-to-many - use this relation if field may contain many dependent entities, and dependent entities can be control not only one owner.
+Relations between entities are similar to those in regular GO code. Structures use references to other structures or collections of structures. In GO code for single relation, you use *someStruct or []*someStruct - if struct has many related structures. In d3 entities, you must use some not default containers, *Cell instead of a pointer to struct and *Collection instead of a slice of pointers. The reason for this explains below. Currently, d3 has three relation types.
+- one-to-one - use this relation if the field may contain only one dependent entity.
+- one-to-many - use this relation if the field may contain many dependent entities, and these entities belong to only one owner.
+- many-to-many - use this relation if field may contain many dependent entities, and dependent entities can be controlled not only one owner.
 
 #### Eager and lazy relations
 
 All relations can be two types:
-- eager - means that d3 fetch dependent entities together with owner entity. 
-- lazy - means that d3 fetch dependent entities when call one of container (Cell or Collection) methods. In other words, the fetch will be made "upon request".
+- eager - means that d3 fetch dependent entities together with the owner entity. 
+- lazy - means that d3 fetch dependent entities when to call one of container (Cell or Collection) methods. In other words, the fetch will be made "upon request".
 To select a type, use the "type" setting in the mapping tag. Example 
 ```go
     Profile *entity.Cell  `d3:"one_to_one:<target_entity:mypkg/Profile,join_on:profile_id>,type:lazy"`
@@ -33,7 +28,7 @@ profileWithPhotos, err := profileRepository.FindOne(ctx, query)
 #### Relation mapping
 
 ##### Owner and dependent side
-Before explaining specific relations, you need to introduce the concept of the owner and dependent sides. The owner side is the entity whose field is a container with dependent entities. And dependent entity - mean entity that join to owner entity by relation mapping.
+Before explaining specific relations, you need to introduce the concept of the owner and dependent sides. The owner side is the entity whose field is a container with dependent entities. And dependent entity - mean an entity that join to owner entity by relation mapping.
 
 ##### One-to-one 
 
@@ -58,7 +53,7 @@ type Profile struct {
 }
 ```
 
-In this example user entity has one profile entity. For create one-to-one relation: 
+In this example, user entity has one profile entity. For creating one-to-one relation: 
 - use [*entity.Cell](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use one_to_one D3 configuration subtag with parameters:
     - target_entity - required, full path to dependent entity.
@@ -88,7 +83,7 @@ type Photo struct {
     link string
 }
 ```
-In this example profile entity has many photo entities. In addition, each photo belongs to only one profile. For create one-to-many relation:
+In this example, profile entity has many photo entities. In addition, each photo belongs to only one profile. For creating one-to-many relation:
 - use [*entity.Collection](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use one_to_many D3 configuration subtag with parameters:
     - target_entity - required, full path to dependent entity.
@@ -118,12 +113,12 @@ type Author struct {
     ID   sql.NullInt32 `d3:"pk:auto"`
 }
 ```
-In this example book entity has many author entities. However, two different books can be written by the same author. For create many-to-many relation:
+In this example, book entity has many author entities. However, two different books can be written by the same author. For creating many-to-many relation:
 - use [*entity.Collection](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use many_to_many D3 configuration subtag with parameters:
-    - target_entity - required, full path to dependent entity.
+    - target_entity - required, the full path to the dependent entity.
     - join_on - required, column name where owner entity pk will be stored.
     - reference_on - required, column name where dependent entity pk will be stored.
-    - join_table - required, name of table for persists relation between entities (pk pairs).
-    - delete - optional, use "delete:cascade" for delete dependent entity when owner entity is deleting. By default deleted only record in join_table.
+    - join_table - required, name of the table for persists relation between entities (pk pairs).
+    - delete - optional, use "delete:cascade" for delete dependent entity when owner entity is deleting. By default - deleted only record in join_table.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
