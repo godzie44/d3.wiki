@@ -1,5 +1,5 @@
-D3 use wrappers on existing databases drivers. Currently, available pgx driver for postgres.
-This is example of creating driver:
+D3 uses wrappers on existing database drivers. Currently, available pgx driver for Postgres. 
+This is an example of creating a driver:
 
 ```go
 pgxConnection, err := pgx.Connect(context.Background(), os.Getenv("DB"))
