@@ -1,4 +1,4 @@
-To reduce database queries, D3 provides a first level cache. D3 remembers the entities extracted during the session and when analyzing the next request, within the same session, if D3 understands that it has all the requested entities, then the database will not be requested.
+To reduce database queries, D3 provides the first-level cache. D3 remembers the entities extracted during the session and when analyzing the next request, within the same session, if D3 understands that it has all the requested entities, then the database will not be requested.
 Simple example:
 ```go
 ctx := o.orm.CtxWithSession(context.Background())
