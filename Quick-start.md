@@ -1,5 +1,5 @@
 
-Here is simple example of usage:
+Here is a simple example of usage:
 
 0. Install d3
 ```go
@@ -33,7 +33,7 @@ if err = d3orm.Register(&user{}); err != nil {
     log.Fatal(err)
 }
 ```
-3. Create session and repository.
+3. Create a session and repository.
 ```go
 ctx := d3orm.CtxWithSession(context.Background())
 userRepository, err := d3orm.MakeRepository(&user{})
@@ -41,7 +41,7 @@ if err != nil {
     log.Fatal(err)
 }
 ```
-4. Find existing user by id.
+4. Find an existing user by id.
 ```go
 query := userRepository.Select().AndWhere("id = ?", 1)
 existingUser, err := userRepository.FindOne(ctx, query)
@@ -56,7 +56,7 @@ existingUser.name = "new name"
 newUser := &user{name: "new user"}
 userRepository.Persists(ctx, newUser)
 ```
-6. Flush all changes to database.
+6. Flush all changes to the database.
 ```go
 if err = orm.Session(ctx).Flush(); err != nil {
     log.Fatal(err)
