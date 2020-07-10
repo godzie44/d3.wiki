@@ -1,4 +1,4 @@
-D3 uses wrappers on existing database drivers. Currently, available pgx driver for Postgres. 
+D3 uses wrappers on existing database drivers. Currently, available [pgx](https://github.com/jackc/pgx) driver for Postgres. 
 
 This is an example of creating a driver:
 
