@@ -11,7 +11,7 @@ if err != nil {
     log.Fatal(err)
 }
 
-d3orm := orm.NewOrm(d3pgx.NewPgxDriver(pgxConnection))
+d3orm := orm.NewOrm(driver)
 // register entities
 err = d3orm.Register(&entity1{}, &entity2{})
 if err != nil {
