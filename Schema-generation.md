@@ -1,7 +1,7 @@
 You can generate database schema for registered entities. Use Orm.GenerateSchema method:
 ```go
 // create connection and orm
-cfg, err := pgx.ParseConfig(os.Getenv("D3_PG_TEST_DB"))
+cfg, err := pgx.ParseConfig(os.Getenv("DB"))
 if err != nil {
     log.Fatal(err)
 }
