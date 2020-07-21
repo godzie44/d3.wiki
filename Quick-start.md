@@ -24,11 +24,17 @@ type user struct {
 ```
 2. Create db connection, orm instance, register entities.
 ```go
-pgConn, err := pgx.Connect(context.Background(), os.Getenv("DB"))
+cfg, err := pgxpool.ParseConfig(os.Getenv("DB"))
 if err != nil {
-    log.Fatal(err)
+	log.Fatal(err.Error())
 }
-d3orm := orm.NewOrm(d3pgx.NewPgxDriver(pgConn))
+driver, err := pgx.NewPgxPoolDriver(cfg)
+if err != nil {
+	log.Fatal(err.Error())
+}
+defer driver.Close()
+
+d3orm := orm.NewOrm(driver)
 if err = d3orm.Register(&user{}); err != nil {
     log.Fatal(err)
 }
