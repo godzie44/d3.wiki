@@ -19,6 +19,7 @@ cfg, err := pgxpool.ParseConfig(os.Getenv("DB"))
 if err != nil {
 	log.Fatal(err.Error())
 }
+
 driver, err := d3pgx.NewPgxPoolDriver(cfg)
 if err != nil {
 	log.Fatal(err.Error())
