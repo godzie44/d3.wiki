@@ -1,12 +1,17 @@
 You can generate database schema for registered entities. Use Orm.GenerateSchema method:
 ```go
 // create connection and orm
-pgxConnection, err := pgx.Connect(context.Background(), os.Getenv("DB"))
+cfg, err := pgx.ParseConfig(os.Getenv("D3_PG_TEST_DB"))
 if err != nil {
     log.Fatal(err)
 }
-d3orm := orm.NewOrm(d3pgx.NewPgxDriver(pgxConnection))
 
+driver, err := d3pgx.NewPgxDriver(cfg)
+if err != nil {
+    log.Fatal(err)
+}
+
+d3orm := orm.NewOrm(d3pgx.NewPgxDriver(pgxConnection))
 // register entities
 err = d3orm.Register(&entity1{}, &entity2{})
 if err != nil {
@@ -19,5 +24,5 @@ if err != nil {
 }
 
 // exec schema sql for creating tables and indexes
-_, _ = pgxConnection.Exec(context.Background(), sql)
+_, _ = driver.UnwrapConn().(*pgx.Conn).Exec(context.Background(), sql)
 ```
