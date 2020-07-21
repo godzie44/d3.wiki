@@ -12,7 +12,7 @@ import (
 	"database/sql"
 	d3pgx "github.com/godzie44/d3/adapter/pgx"
 	"github.com/godzie44/d3/orm"
-	"github.com/jackc/pgx/v4"
+	"github.com/jackc/pgx/v4/pgxpool"
 )
 
 //d3:entity
@@ -28,7 +28,7 @@ cfg, err := pgxpool.ParseConfig(os.Getenv("DB"))
 if err != nil {
 	log.Fatal(err.Error())
 }
-driver, err := pgx.NewPgxPoolDriver(cfg)
+driver, err := d3pgx.NewPgxPoolDriver(cfg)
 if err != nil {
 	log.Fatal(err.Error())
 }
