@@ -35,27 +35,27 @@ if err != nil {
 defer driver.Close()
 
 d3orm := orm.NewOrm(driver)
-if err = d3orm.Register(&user{}); err != nil {
+if err = d3orm.Register((*user)(nil)); err != nil {
     log.Fatal(err)
 }
 ```
 3. Create a session and repository.
 ```go
 ctx := d3orm.CtxWithSession(context.Background())
-userRepository, err := d3orm.MakeRepository(&user{})
+userRepository, err := d3orm.MakeRepository((*user)(nil))
 if err != nil {
     log.Fatal(err)
 }
 ```
 4. Find an existing user by id.
 ```go
-query := userRepository.Select().AndWhere("id = ?", 1)
+query := userRepository.Select().AndWhere("id", "=", 1)
 existingUser, err := userRepository.FindOne(ctx, query)
 if err != nil {
     log.Fatal(err)
 }
 ```
-5. Update entity. Create new entity after.
+5. Update entity. Create a new entity after.
 ```go
 existingUser.name = "new name"
 
