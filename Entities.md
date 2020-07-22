@@ -47,7 +47,7 @@ Tags and comments provided by D3:
 | Comment | Required | Value | Explanation | Example |
 |:---:|------|----------|-------------|---------|
 |d3:entity | yes  |        | mark structure as D3 entity | //d3:entity |
-| d3_table:user|no| table name |sets table name for entity | //d3_table:user    |
+| d3_table:user|no|  name of table |sets table for persists entity data | //d3_table:user    |
 
 | Tag | Required | Value | Explanation | Example |
 |:---:|------|----------|-------------|---------|
