@@ -2,7 +2,7 @@ A top-level object in d3 infrastructure is orm.Orm instance. Orm controls lower-
 
 Here is an example of creating Orm instance and register "User" entity:
 ```go
-d3orm := orm.NewOrm(&someDriver)
+d3orm := orm.NewOrm(someDriver)
 if err = d3orm.Register((*User)(nil)); err != nil {
     log.Fatal(err)
 }
