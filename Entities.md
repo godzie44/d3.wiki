@@ -53,7 +53,7 @@ Tags and comments provided by D3:
 |:---:|------|----------|-------------|---------|
 |pk | yes  |   auto/manual      | marks field used by D3 as entity identify | d3:"pk:auto" |
 | column|no|db column name|map structure scalar field to a database column, by default D3 map structure field to column with the same name as a field in snake_case | d3:"column:name"    |
-|one_to_one|no|D3 configuration subtag|configuration for one to one relation, look more at [relation](https://github.com/godzie44/d3/wiki/Relations#one-to-one) page| d3:"one_to_one:<target_entity:github.com/godzie44/d3/User, join_on:t2_id>" |
-|one_to_many|no|D3 configuration subtag|configuration for one to many relation, look more at [relation](https://github.com/godzie44/d3/wiki/Relations#one-to-many) page| d3:"one_to_many: <target_entity:github.com/godzie44/d3/Book, join_on:t1_id>" |
-|many_to_many|no|D3 configuration subtag|configuration for many to many relation, look more at [relation](https://github.com/godzie44/d3/wiki/Relations#many-to-many) page| d3:"many_to_many: <target_entity:github.com/godzie44/d3/Author, join_on:book_id, reference_on:author_id,join_table:book_author>" |
+|one_to_one|no|D3 configuration subtag|configuration for one to one relation, look more at [relation](https://github.com/godzie44/d3/wiki/Relations#one-to-one) page| d3:"one_to_one:<target_entity:User, join_on:t2_id>" |
+|one_to_many|no|D3 configuration subtag|configuration for one to many relation, look more at [relation](https://github.com/godzie44/d3/wiki/Relations#one-to-many) page| d3:"one_to_many: <target_entity:Book, join_on:t1_id>" |
+|many_to_many|no|D3 configuration subtag|configuration for many to many relation, look more at [relation](https://github.com/godzie44/d3/wiki/Relations#many-to-many) page| d3:"many_to_many: <target_entity:Author, join_on:book_id, reference_on:author_id,join_table:book_author>" |
 |type|no| lazy/eager|type of relation, lazy by default| d3:"type:eager" |
