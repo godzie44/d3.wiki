@@ -7,4 +7,4 @@ if err = d3orm.Register((*User)(nil)); err != nil {
     log.Fatal(err)
 }
 ```
-Note, before register entity you need to [generate code](https://github.com/godzie44/d3/wiki/Code-generation) for this entity by d3 tool.
+Note, before register entity you need to [generate boilerplate code](https://github.com/godzie44/d3/wiki/Code-generation) for this entity by d3 tool.
