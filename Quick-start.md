@@ -34,7 +34,7 @@ if err != nil {
 }
 defer driver.Close()
 
-d3orm := orm.NewOrm(driver)
+d3orm := orm.New(driver)
 if err = d3orm.Register((*user)(nil)); err != nil {
     log.Fatal(err)
 }
