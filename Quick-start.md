@@ -3,7 +3,7 @@ Here is a simple example of usage:
 
 0. Install d3
 ```go
-    go get -u github.com/godzie44/d3
+    go get -u github.com/godzie44/d3/...
 ```
 1. Create entity, and generate code with d3 command (d3 < file >.go or d3 < directory >).
 ```go
