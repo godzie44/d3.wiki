@@ -42,7 +42,7 @@ import (
 //d3_table:user
 type User struct {
     ID      sql.NullInt32 `d3:"pk:auto"`
-    Profile *entity.Cell  `d3:"one_to_one:<target_entity:mypkg/Profile,join_on:profile_id,delete:cascade>,type:lazy"`
+    Profile *entity.Cell  `d3:"one_to_one:<target_entity:Profile,join_on:profile_id,delete:cascade>,type:lazy"`
 }
 
 //d3:entity
@@ -56,11 +56,24 @@ type Profile struct {
 In this example, user entity has one profile entity. For creating one-to-one relation: 
 - use [*entity.Cell](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use one_to_one D3 configuration subtag with parameters:
-    - target_entity - required, full path to dependent entity.
+    - target_entity - required, full path to dependent entity, or, if owner and dependent entities in same package, name of dependent entity.
     - join_on - required, column name in an owner entity table for linking to dependent entity pk. 
     - delete - optional, use "delete:cascade" for delete dependent entity when owner entity is deleting.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
  
+Generated schema:
+```sql
+CREATE TABLE IF NOT EXISTS user(
+    id SERIAL PRIMARY KEY,
+    profile_id INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS profile(
+    id SERIAL PRIMARY KEY,
+    description TEXT NOT NULL
+);
+```
+
 ##### One to many
 
 ```go
@@ -73,7 +86,7 @@ import (
 //d3_table:profile
 type Profile struct {
     ID      int32        `d3:"pk:auto"`
-    Photos  *entity.Collection `d3:"one_to_many:<target_entity:mypkg/Photo,join_on:profile_id,delete:nullable>,type:eager"`
+    Photos  *entity.Collection `d3:"one_to_many:<target_entity:Photo,join_on:profile_id,delete:nullable>,type:eager"`
 }
 
 //d3:entity
@@ -86,12 +99,24 @@ type Photo struct {
 In this example, profile entity has many photo entities. In addition, each photo belongs to only one profile. For creating one-to-many relation:
 - use [*entity.Collection](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use one_to_many D3 configuration subtag with parameters:
-    - target_entity - required, full path to dependent entity.
+    - target_entity - required, full path to dependent entity, or, if owner and dependent entities in same package, name of dependent entity.
     - join_on - required, column name in related entity table for linking to owner entity pk. 
     - delete - optional, use "delete:cascade" for delete related entity when owner entity is deleting or use
     "delete:cascade" for set join_on field to null.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
 
+Generated schema:
+```sql
+CREATE TABLE IF NOT EXISTS profile(
+    id SERIAL PRIMARY KEY
+);
+
+CREATE TABLE IF NOT EXISTS photo(
+    id SERIAL PRIMARY KEY,
+    link TEXT NOT NULL,
+    profile_id INTEGER
+);
+```
 ##### Many to many
 
 ```go
@@ -101,14 +126,14 @@ import (
 )
 
 //d3:entity
-//d3_table:profile
+//d3_table:book
 type Book struct {
     ID       int32        `d3:"pk:auto"`
-    Authors  *entity.Collection `d3:"many_to_many:<target_entity:mypkg/Author,join_on:book_id,reference_on:author_id,join_table:book_author_p>,type:lazy"`
+    Authors  *entity.Collection `d3:"many_to_many:<target_entity:Author,join_on:book_id,reference_on:author_id,join_table:book_author_p>,type:lazy"`
 }
 
 //d3:entity
-//d3_table:photo
+//d3_table:author
 type Author struct {
     ID   sql.NullInt32 `d3:"pk:auto"`
 }
@@ -116,9 +141,26 @@ type Author struct {
 In this example, book entity has many author entities. However, two different books can be written by the same author. For creating many-to-many relation:
 - use [*entity.Collection](https://github.com/godzie44/d3/wiki/Containers) as field type.
 - use many_to_many D3 configuration subtag with parameters:
-    - target_entity - required, the full path to the dependent entity.
+    - target_entity - required, the full path to the dependent entity, or, if owner and dependent entities in same package, name of dependent entity.
     - join_on - required, column name where owner entity pk will be stored.
     - reference_on - required, column name where dependent entity pk will be stored.
     - join_table - required, name of the table for persists relation between entities (pk pairs).
     - delete - optional, use "delete:cascade" for delete dependent entity when owner entity is deleting. By default - deleted only record in join_table.
 - select relation type by setting tag "type". Can be lazy (by default) or eager.
+
+Generated schema:
+```sql
+CREATE TABLE IF NOT EXISTS book(
+    id SERIAL PRIMARY KEY
+);
+
+CREATE TABLE IF NOT EXISTS author(
+    id SERIAL PRIMARY KEY
+);
+
+CREATE TABLE IF NOT EXISTS book_author_p(
+    book_id INTEGER NOT NULL,
+    author_id INTEGER NOT NULL,
+    PRIMARY KEY (book_id,author_id)
+);
+```
