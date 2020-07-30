@@ -24,7 +24,7 @@ Generate:
 SELECT ... FROM users WHERE ((age > $1 OR name = $2) AND (id = $3 OR id = $4))
 ```
 #### Fetch related entities
-Using Query.With method you can tell D3 orm to fetch related entities in one query with the owner entity. D3 will use left join to fetch related data. This can be useful if you do not want containers to generate additional queries (as an example: when calling Get on lazy relation).
+Using Query.With method you can tell D3 orm to fetch related entities in one query with the owner entity. D3 will use left join to fetch related data. This can be useful if you do not want containers to generate additional queries (as an example: when calling Get on lazy relation). A Query.With method calling with full entity name, or with short entity name if the owner and related entity in one package.
 
 Example:
 ```go
