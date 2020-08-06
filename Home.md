@@ -16,4 +16,4 @@ Table of contents:
     7. [transactions](https://github.com/godzie44/d3/wiki/Transactions)
     8. [cache](https://github.com/godzie44/d3/wiki/First-level-cache)
 3. Usage example
-    1. Last wish
+    1. [Last wish](https://github.com/godzie44/last-wish)
