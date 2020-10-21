@@ -1,4 +1,4 @@
-D3 uses wrappers on existing database drivers. Currently, available two PostgreSQL drivers for a single connection and for the connection pool (based on [pgx](https://github.com/jackc/pgx)) and SQLite driver. 
+D3 uses wrappers on existing database drivers. Currently, available two PostgreSQL drivers for a single connection and for the connection pool (based on [pgx](https://github.com/jackc/pgx)) and SQLite driver (based on [go-sqlite3](https://github.com/mattn/go-sqlite3)). 
 
 This is an example of creating a drivers:
 
