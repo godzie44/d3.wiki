@@ -3,6 +3,13 @@ D3 uses wrappers on existing database drivers. Currently, available two PostgreS
 This is an example of creating a drivers:
 
 ```go
+import (
+	d3pgx "github.com/godzie44/d3/adapter/pgx"
+	"github.com/godzie44/d3/adapter/sqlite"
+	"github.com/jackc/pgx/v4"
+)
+
+
 // postgres driver
 cfg, err := pgx.ParseConfig(os.Getenv("DB"))
 if err != nil {
