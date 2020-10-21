@@ -1,9 +1,9 @@
-D3 uses wrappers on existing database drivers. Currently, available two PostgreSQL drivers, based on [pgx](https://github.com/jackc/pgx). For a single connection and for the connection pool. 
+D3 uses wrappers on existing database drivers. Currently, available two PostgreSQL drivers for a single connection and for the connection pool (based on [pgx](https://github.com/jackc/pgx)) and SQLite driver. 
 
 This is an example of creating a drivers:
 
 ```go
-// single connection
+// postgres driver
 cfg, err := pgx.ParseConfig(os.Getenv("DB"))
 if err != nil {
     log.Fatal(err)
@@ -14,13 +14,19 @@ if err != nil {
     log.Fatal(err)
 }
 
-// connection pool
+// postgres connection pool driver
 cfg, err := pgxpool.ParseConfig(os.Getenv("DB"))
 if err != nil {
 	log.Fatal(err.Error())
 }
 
 driver, err := d3pgx.NewPgxPoolDriver(cfg)
+if err != nil {
+	log.Fatal(err.Error())
+}
+
+// sqlite driver
+driver, err := sqlite.NewSQLiteDriver("./test.db")
 if err != nil {
 	log.Fatal(err.Error())
 }
