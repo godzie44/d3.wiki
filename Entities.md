@@ -35,6 +35,7 @@ type User struct {
 type Email string
 
 //d3:entity
+//d3_index_unique:user_idx(email)
 type User2 struct {
     id      uuid.UUID `d3:"pk:manual"`
     email   Email             
