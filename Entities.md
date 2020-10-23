@@ -47,7 +47,9 @@ Tags and comments provided by D3:
 | Comment | Required | Value | Explanation | Example |
 |:---:|------|----------|-------------|---------|
 |d3:entity | yes  |        | mark structure as D3 entity | //d3:entity |
-| d3_table:user|no|  name of table |sets table for persists entity data | //d3_table:user    |
+| d3_table:...|no|  name of table |sets table for persists entity data | //d3_table:user    |
+| d3_index:...|no|  name and fields of index |create index for entity table | //d3_index:book_name_idx(name)    |
+| d3_index_unique:...|no|  name and fields of index |create unique index for entity table | //d3_index_unique:book_isbn_idx(isbn)    |
 
 | Tag | Required | Value | Explanation | Example |
 |:---:|------|----------|-------------|---------|
